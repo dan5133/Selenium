@@ -5,87 +5,64 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.junit.Assert;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.Assertions;
+import pages.InventoryPage;
 import pages.LoginPage;
-
-import java.time.Duration;
+import util.ConfigReader;
 
 public class LoginSteps {
 
-    private final LoginPage login = new LoginPage(DriverFactory.getDriver());
-    private final PhysicalProducts products = new PhysicalProducts(DriverFactory.getDriver());
-    private final CardDetails card = new CardDetails(DriverFactory.getDriver());
-    private final Assertions assertions = new Assertions(DriverFactory.getDriver());
+    private final LoginPage loginPage = new LoginPage();
+    private final InventoryPage inventory = new InventoryPage();
+    private final Assertions assertions = new Assertions();
 
-    @Given("user is logging into profile with saved card")
-    public void user_is_logging_into_profile_with_saved_card() {
-        DriverFactory.getDriver().get("https://uaterp.highstreetvouchers.com/");
-        Duration timeout = Duration.ofSeconds(10);
-        WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), timeout);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll")));
-        DriverFactory.getDriver().findElement(By.id("CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll")).click();
-        login.LoginToProfile("jratgiuq@parktest.co.uk", "Password@123");
-
+    @Given("user is on the login page")
+    public void user_is_on_the_login_page() {
+        DriverFactory.getDriver().get(ConfigReader.getProperty("url"));
     }
 
-    @When("user choose to buy L2S voucher with saved card")
-    public void user_choose_to_buy_l2s_voucher_with_saved_card() throws Exception {
-        products.Physicalcardwithsavedcard();
+    @Given("user is logged in")
+    public void user_is_logged_in() {
+        DriverFactory.getDriver().get(ConfigReader.getProperty("url"));
+        loginPage.LoginToProfile(
+                ConfigReader.getProperty("username"),
+                ConfigReader.getProperty("password")
+        );
     }
 
-    @Then("user should get confirmation of the order")
-    public void user_should_get_confirmation_of_the_order() {
-        Assert.assertTrue(assertions.OrderConfirmationMessage());
+    @When("user logs in with valid credentials")
+    public void user_logs_in_with_valid_credentials() {
+        loginPage.LoginToProfile(
+                ConfigReader.getProperty("username"),
+                ConfigReader.getProperty("password")
+        );
     }
 
-
-    @Given("user is logged into profile")
-    public void user_is_logged_into_profile() {
-        DriverFactory.getDriver().get("https://uaterp.highstreetvouchers.com/");
-        Duration timeout = Duration.ofSeconds(10);
-        WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), timeout);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll")));
-        DriverFactory.getDriver().findElement(By.id("CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll")).click();
-        login.LoginToProfile("zyybeiiq@parktest.co.uk", "Password@123");
+    @When("user logs in with locked out account")
+    public void user_logs_in_with_locked_out_account() {
+        loginPage.LoginToProfile(
+                ConfigReader.getProperty("locked.username"),
+                ConfigReader.getProperty("password")
+        );
     }
 
-    @Given("choose to buy L2S with free greeting card")
-    public void choose_to_buy_l2s_with_free_greeting_card() throws Exception {
-        products.FreeGreetingsCard();
+    @When("user clicks logout")
+    public void user_clicks_logout() throws InterruptedException {
+        inventory.logout();
     }
 
-    @When("user pay for flexi cash")
-    public void user_pay_for_flexi_cash() throws InterruptedException {
-        card.enterCardDetails("4444333322221111", "321");
+    @Then("user should be on the inventory page")
+    public void user_should_be_on_the_inventory_page() {
+        Assert.assertTrue(assertions.isInventoryPageDisplayed());
     }
 
-    @Given("choose to buy L2S with paid greeting card")
-    public void choose_to_buy_l2s_with_paid_greeting_card() throws Exception {
-        products.PaidGreetingCard();
+    @Then("user should see invalid credentials error")
+    public void user_should_see_invalid_credentials_error() {
+        Assert.assertTrue(assertions.isErrorMessageDisplayed());
     }
 
-    @When("user choose to buy L2S holiday gift card")
-    public void user_choose_to_buy_l2s_holiday_gift_card() throws Exception {
-        products.HolidayGiftCard();
+    @Then("user should be returned to the login page")
+    public void user_should_be_returned_to_the_login_page() {
+        Assert.assertTrue(assertions.isLoginPageDisplayed());
     }
-
-    @Given("user choose to buy Next gift card")
-    public void user_choose_to_buy_next_gift_card() throws InterruptedException {
-        products.BuyNextGiftCard();
-    }
-
-    @When("user click on order history")
-    public void user_click_on_order_history() throws InterruptedException {
-        products.OrderHistory();
-    }
-
-
-    @Then("user should be able to see the order history")
-    public void user_should_be_able_to_see_the_order_history() {
-        assertions.OrderHistoryLink();
-    }
-
 }

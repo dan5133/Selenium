@@ -1,15 +1,16 @@
-Feature: customer is trying to login to the account
+Feature: User Login
 
-Scenario: customer logging with right detail
-  Given user is on login page
-  When user enter the right password and right id
-  Then user should get into the account
+  Scenario: Successful login with valid credentials
+    Given user is on the login page
+    When user logs in with valid credentials
+    Then user should be on the inventory page
 
+  Scenario: Login attempt with a locked out account
+    Given user is on the login page
+    When user logs in with locked out account
+    Then user should see invalid credentials error
 
-Scenario: customer logging with wrong details
-  Given user is on login page
-  When user enter wrong password and right id
-  Then user should not be able to login
-
-
-
+  Scenario: User logout
+    Given user is logged in
+    When user clicks logout
+    Then user should be returned to the login page
