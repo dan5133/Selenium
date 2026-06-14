@@ -6,7 +6,7 @@ A production-ready test automation framework built with Java, Selenium WebDriver
 
 ## What This Demonstrates
 
-This project showcases the same framework architecture I built and maintained across **8 enterprise test automation projects** in a live environment — supporting a platform that processed **189,000+ orders**. It reflects the practices, patterns, and tooling used in professional QA engineering roles.
+This project showcases the same framework architecture I built and maintained across **8 enterprise test automation projects** in a live environment — supporting a platform that processed **189,000+ orders**. It reflects the practices, patterns, and tooling used in professional QA engineering roles, including a full migration from JUnit to TestNG.
 
 ---
 
@@ -17,7 +17,7 @@ This project showcases the same framework architecture I built and maintained ac
 | Language | Java 11 |
 | Browser Automation | Selenium WebDriver 4.18.1 |
 | BDD Framework | Cucumber 7 (Gherkin) |
-| Test Runner | JUnit 4 |
+| Test Runner | TestNG 7.8 |
 | Driver Management | WebDriverManager 5.6 |
 | Reporting | Extent Reports 5 |
 | Data Handling | Apache POI |

@@ -4,7 +4,7 @@ import factory.DriverFactory;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.Assert;
+import org.testng.Assert;
 import pages.Assertions;
 import pages.InventoryPage;
 import pages.LoginPage;

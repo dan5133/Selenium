@@ -2,7 +2,7 @@ package stepdef;
 
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.Assert;
+import org.testng.Assert;
 import pages.Assertions;
 import pages.CheckoutForm;
 import pages.CheckoutPage;
@@ -41,7 +41,7 @@ public class ShoppingSteps {
 
     @When("user enters checkout details")
     public void user_enters_checkout_details() {
-        checkoutForm.enterCheckoutDetails("Test", "User", "EC1A 1BB");
+        checkoutForm.enterCheckoutDetails("John", "Smith", "10001");
         checkout.finishCheckout();
     }
 
@@ -52,7 +52,7 @@ public class ShoppingSteps {
 
     @Then("cart should show correct item count")
     public void cart_should_show_correct_item_count() {
-        Assert.assertEquals("2", assertions.getCartItemCount());
+        Assert.assertEquals(assertions.getCartItemCount(), "2");
     }
 
     @Then("the cart should be empty")

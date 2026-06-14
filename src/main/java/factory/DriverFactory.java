@@ -7,6 +7,9 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class DriverFactory {
 
     public static ThreadLocal<WebDriver> tlDriver = new ThreadLocal<>();
@@ -17,10 +20,10 @@ public class DriverFactory {
 
         if (browser.equalsIgnoreCase("chrome")) {
             WebDriverManager.chromedriver().setup();
-            tlDriver.set(new ChromeDriver());
+            tlDriver.set(new ChromeDriver(defaultChromeOptions()));
         } else if (browser.equalsIgnoreCase("headless")) {
             WebDriverManager.chromedriver().setup();
-            ChromeOptions options = new ChromeOptions();
+            ChromeOptions options = defaultChromeOptions();
             options.addArguments("--headless=new");
             tlDriver.set(new ChromeDriver(options));
         } else if (browser.equalsIgnoreCase("firefox")) {
@@ -37,7 +40,22 @@ public class DriverFactory {
         getDriver().manage().window().maximize();
 
         return getDriver();
+    }
 
+    private ChromeOptions defaultChromeOptions() {
+        Map<String, Object> prefs = new HashMap<>();
+        prefs.put("credentials_enable_service", false);
+        prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
+        prefs.put("autofill.profile_enabled", false);
+
+        ChromeOptions options = new ChromeOptions();
+        options.setExperimentalOption("prefs", prefs);
+        options.addArguments("--disable-notifications");
+        options.addArguments("--disable-infobars");
+        options.addArguments("--disable-save-password-bubble");
+        options.addArguments("--no-default-browser-check");
+        return options;
     }
 
     public static synchronized WebDriver getDriver() {
